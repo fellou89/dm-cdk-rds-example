@@ -15,6 +15,34 @@ This lesson supplies a small working example in [web/](../web/), backed by the
 the components in [lesson 2](02-deploy-step-by-step.md) first. The flow is identical
 for owned and shared RDS; only the backend's database references change.
 
+## Why a PostgreSQL driver cannot run in this page
+
+JavaScript is the language; the runtime decides which networking APIs it can use.
+Node.js provides [TCP sockets through `node:net`](https://nodejs.org/api/net.html).
+A driver such as [node-postgres (`pg`)](https://node-postgres.com/features/connecting)
+uses server-side networking to exchange PostgreSQL messages. `psql` is a separate
+command-line client that also uses the PostgreSQL protocol, not a browser driver.
+
+An ordinary web page has no general-purpose TCP socket API. Its
+[`fetch()` API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) sends
+HTTP requests. Its [WebSocket API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
+requires a server speaking the WebSocket protocol, including its handshake and
+message framing. The RDS PostgreSQL endpoint speaks neither HTTP nor WebSocket.
+Bundling a Node package into frontend JavaScript does not supply the missing
+runtime capability or change the server's protocol.
+
+A browser-compatible database client therefore needs a service that accepts a
+browser protocol and talks to the database. Here, API Gateway and the Go Lambda
+provide that service. In the [Aurora alternative](05-aurora-data-api.md), AWS Data
+API provides it. Neither path opens a native PostgreSQL connection from the page.
+
+Network reachability and authorization are separate requirements. Even a client
+that can speak PostgreSQL needs a route to the private database, an allowed
+security-group rule and a permitted SQL login. Putting a password in frontend
+code exposes it to its users; CORS does not protect that password or authorize SQL.
+The API path keeps the database login behind server-side code and exposes only
+the operations that code implements.
+
 ## Which permission belongs where?
 
 | Layer | Configuration in this example | What it allows |
