@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RDS learning lab</title>
+  <style>
+    body{font:17px system-ui,sans-serif;max-width:760px;margin:48px auto;padding:0 24px;color:#182b42;background:#f6f8fb}
+    h1{font-size:2rem}button,input{font:inherit;padding:9px 13px;margin:4px 4px 4px 0}
+    button{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:20px;border:1px solid #ccd6e0}
+    label{display:block;margin-top:20px}#status{min-height:2em}
+  </style>
+</head>
+<body>
+  <h1>RDS learning lab</h1>
+  <p id="connection">Sign in, then create and read widgets through the HTTPS API.</p>
+  <button id="login">Sign in</button><button id="logout">Sign out</button>
+  <button id="load" disabled>Load widgets</button>
+  <form id="create"><label for="name">Widget name</label><input id="name" maxlength="100" required>
+    <button id="save" disabled>Create widget</button></form>
+  <p id="status" role="status">Loading public configuration…</p>
+  <pre id="result">Results appear here.</pre>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

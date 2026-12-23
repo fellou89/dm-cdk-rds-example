@@ -1,0 +1,17 @@
+{
+  "name": "rds-learning-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild data-api-client.js --bundle --format=esm --platform=browser --target=es2022 --outfile=data-api.bundle.js",
+    "test": "npm run build && node test-data-api.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-rds-data": "3.1172.0",
+    "@aws-sdk/credential-provider-cognito-identity": "3.972.83"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

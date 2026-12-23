@@ -1,0 +1,21 @@
+{
+  "name": "dm-cdk-rds-example-infra",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "node test/synth.cjs",
+    "cdk": "cdk"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.206.0",
+    "constructs": "^10.0.0",
+    "dm-cdk-constructs": "git+https://github.com/arthrex/dm-cdk-constructs.git#v0.1.23"
+  },
+  "devDependencies": {
+    "@types/node": "22.7.9",
+    "aws-cdk": "2.1023.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.6.3"
+  }
+}

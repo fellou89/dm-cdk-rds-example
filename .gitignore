@@ -1,0 +1,8 @@
+node_modules/
+build/
+.cdk/cdk.out/
+.cdk/cdk.context.json
+.DS_Store
+.cdk/outputs-*.json
+web/config.js
+web/data-api.bundle.js
